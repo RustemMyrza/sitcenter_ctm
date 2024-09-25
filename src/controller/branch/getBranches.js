@@ -25,7 +25,7 @@ const getBranchList = async (login,type) => {
       // Identify root branches and add child branches accordingly
       branches.forEach((branch) => {
         const parentId = branch.F_PARENT_ID;
-        if (parentId == "null") {
+        if (parentId == "101") {
           // Root branch
           rootBranches.push(branch);
         } else if (branchMap[parentId]) {
@@ -61,7 +61,7 @@ const getBranchList = async (login,type) => {
       // Identify root branches and add child branches accordingly
       branchesResult.forEach((branch) => {
         const parentId = branch.F_PARENT_ID;
-        if (parentId === "null") {
+        if (parentId === "101") {
           // Root branch
           rootBranches.push(branch);
         } else if (branchMap[parentId]) {
