@@ -1,7 +1,7 @@
 const query = require("../../db/connection");
 const getUsers = async (login) => {
   try {
-    if (login === "admin" || login === "kgd") {
+    if (login === "admin" || login === "kgd" || login === "kgd1" || login === "kgd2") {
       const users = await query("SELECT * FROM users");
       return users;
     } else {

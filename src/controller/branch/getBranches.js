@@ -6,7 +6,7 @@ const getBranchList = async (login,type) => {
     const branchMap = {};
     const rootBranches = [];
 
-    if (login === "admin" || login === "kgd") {
+    if (login === "admin" || login === "kgd" || login === "kgd1" || login === "kgd2" ) {
       let sql = `SELECT * FROM branches`;
       if(type){
         if(type === "online") sql = `SELECT * FROM branches where ONN = 1 OR F_PARENT_ID IS NULL`;

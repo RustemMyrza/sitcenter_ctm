@@ -50,12 +50,14 @@ app.use("/api/v1/analytics",checkTokenMiddleware, analyticsRouter);
 app.use("/api/v1/branch-list",checkTokenMiddleware, branchListRouter);
 app.use("/api/v1/board",checkTokenMiddleware, boardRouter);
 
-app.use(express.static(path.join("dist")));
+app.use(express.static(path.join(__dirname, '..', 'dist')));
+
 
 // Handle SPA
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+  res.sendFile(path.join(__dirname, '..', 'dist', 'index.html'));
 });
+
 
 const createUser = require("./controller/users/createUser");
 const truncation = require("./db/truncation");

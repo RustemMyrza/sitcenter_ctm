@@ -6,7 +6,7 @@ const getTicketList = async (login, page, limit, filter, branch_id) => {
   let pagesCount = 0;
   let sql;
 
-  if (login === "admin" || login === "kgd") {
+  if (login === "admin" || login === "kgd" || login === "kgd1" || login === "kgd2") {
     try {
       if (branch_id) {
         const childSql = `Select * from branches where F_PARENT_ID = ${branch_id}`;

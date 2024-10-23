@@ -4,7 +4,7 @@ const query = require("../../db/connection");
 const getAllTickets = async ( login,branch_id) => {
   // console.log("get tickets", login);
  
-  if (login === "admin" || login === "kgd") {
+  if (login === "admin" || login === "kgd" || login === "kgd1" || login === "kgd2") {
     let sql;
     if (branch_id) {
       const childSql = `Select * from branches where F_PARENT_ID = ${branch_id}`;

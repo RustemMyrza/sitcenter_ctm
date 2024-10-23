@@ -4,7 +4,7 @@ const getBranchList = async (login) => {
       const branchMap = {};
       const rootBranches = [];
   
-      if (login === "admin" || login === "kgd") {
+      if (login === "admin" || login === "kgd" || login === "kgd1" || login === "kgd2") {
         let sql = `SELECT * FROM branches`;
   
         const branches = await query(sql);
