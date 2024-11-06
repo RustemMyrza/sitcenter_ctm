@@ -1,6 +1,6 @@
 const query = require("../../db/connection");
 
-const getBranchList = async (login,type) => {
+const getBranchList = async (login,type,role) => {
   try {
     // console.log("Branches login",login)
     const branchMap = {};

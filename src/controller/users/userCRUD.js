@@ -10,9 +10,10 @@ const deleteUser = async (login) => {
   return user;
 };
 const updateUser = async (id, body) => {
-  const { login, password, email } = body;
+  const { username, password, email,id_branch } = body;
+  console.log(body)
   const user = await query(
-    `UPDATE users SET login = '${login}', password = '${password}', email = '${email}' WHERE id = ${id}`
+    `UPDATE users SET login = '${username}', password = '${password}', email = '${email}',id_branch='${id_branch}' WHERE id = ${id}`
   );
   return user;
 };

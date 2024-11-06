@@ -3,12 +3,13 @@ const getBranchList = require("./getBranches");
 exports.getBranches = async (req, res) => {
   try {
     const login = req.user;
+    const role = req.role;
     const type = req.query.type;
     
     // console.log("Branches",req)
-    let rootBranches = await getBranchList(login);
+    let rootBranches = await getBranchList(login,role);
     if(type){
-      rootBranches = await getBranchList(login,type)
+      rootBranches = await getBranchList(login,type,role);
     }
     // console.log('rootBranches', rootBranches);
     const data = {

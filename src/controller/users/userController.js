@@ -1,10 +1,10 @@
 const getUsers = require("./getUsers");
 const getLastUsers = require("./getLastUser");
+const createUserByBranch = require("./createUser");
 
 const { deleteUser, updateUser, getUser } = require("./userCRUD");
 
-const updateInfo = require('./updateUserInfo');
-
+const updateInfo = require("./updateUserInfo");
 
 exports.getUs = async (req, res) => {
   // const user = req.user;
@@ -14,6 +14,24 @@ exports.getUs = async (req, res) => {
     message: "Success",
     user,
   });
+};
+exports.createUser = async (req, res) => {
+  try {
+    const {username,password,id_branch} = req.body;
+    console.log(req.body);
+    const user = await createUserByBranch(username,password,id_branch);
+    res.status(200).json({
+      message: "Success",
+      data: {
+        user,
+      },
+    });
+  } catch (error) {
+    console.log(error)
+    res.status(502).json({
+      message: "Server error",
+    })
+  }
 };
 
 exports.getUsers = async (req, res) => {
@@ -55,9 +73,9 @@ exports.deleteUser = async (req, res) => {
 };
 
 exports.updateUser = async (req, res) => {
-  const login = req.user;
+  const id = req.id;
   const body = req.body;
-  const user = await updateUser(login, body);
+  const user = await updateUser(id, body);
   if (user) {
     res.status(200).json({
       message: "Success",
@@ -75,7 +93,7 @@ exports.updateUser = async (req, res) => {
   }
 };
 
-exports.updateUserInfo = async (req,res) => {
+exports.updateUserInfo = async (req, res) => {
   const login = req.user;
   const body = req.body;
   const user = await updateInfo(login, body);

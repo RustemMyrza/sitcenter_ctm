@@ -8,9 +8,9 @@ const connection = require('../db/connection')
 
 const router = express.Router();
 
-router.route('/').get((req, res) => {
-    userController.getUsers(req, res);
-});
+router.route('/').get(userController.getUsers)
+.post(userController.createUser);
+
 router.route('/last').get((req, res) => {
     userController.getLastUsers(req, res);
 });
