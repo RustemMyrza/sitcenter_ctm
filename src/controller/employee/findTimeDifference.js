@@ -1,4 +1,5 @@
 const findTimeDifference = async (rows) => {
+  console.log('findTimeDifference rows:', rows);
   rows.map((row) => {
     try {
       const startTime = row.startTime;

@@ -7,6 +7,7 @@ const getBranchTickets = require("./getTicketByBranch");
 const getMapInfo = require("./getMapInfo");
 const getList = require('./getTicketList');
 const download = require('./download');
+const writeToLog = require("../../logger");
 
 // const wssSend = async () => {
 //   const login = req.user;
@@ -38,16 +39,16 @@ exports.getTickets = async (req, res) => {
   // console.log("Ticket controller", req.headers.bearer, req.headers.login)
   let tickets;
   if(branch_id){
-      tickets =  await alltickets(username,branch_id);
+    tickets =  await alltickets(username,branch_id);
+  } else {
+    tickets =  await alltickets(username);
   }
-  else tickets =  await alltickets(username);
-  
+  writeToLog(tickets);
   const alarm = await getAlarmTickets(tickets);
   const rating = await getRatingTicket(username);
   const states = await getStatesTickets(tickets);
   const service = await getServiceTicket(tickets);
   const branch = await getBranchTickets(username);
-  // console.log(branch);
   const data = {
     message: "Success",
     count: tickets.length,
@@ -64,10 +65,9 @@ exports.getTickets = async (req, res) => {
 exports.branchTickets = async (req, res) => {
   const username = req.user;
   const branch_id = req.params.id;
-  // console.log("Ticket controller", req.headers.bearer, req.headers.login)
   const tickets = await alltickets(username,branch_id);
   const branch = await getBranchTickets(username,branch_id);
-  // console.log(branch);
+  
   const data = {
     message: "Success",
     count: tickets.length,

@@ -2,9 +2,10 @@ const { error } = require("console");
 const query = require("../../db/connection");
 const getBranches = require("../branch/getBranches")
 const getTickets = require("./getTickets")
+const writeToLog = require("../../logger");
+const { write } = require("fs");
 
 const getMapInfo = async (login, branch_id) => {
-
   try {
     let resultObject = {
       averageRate: 0,
@@ -28,29 +29,26 @@ const getMapInfo = async (login, branch_id) => {
       resultObject.server_list = branches;
     }
 
-
     let perfect = 0;
     let bad = 0;
     let total = 0;
+    let serviceRateSum = 0;
     tickets.map(e => {
-      if (e.rating === "5") {
+      if (e.rating === "3") {
         perfect++;
         total++;
-      }
-      else if (e.rating === "2") {
+        serviceRateSum += Number(e.rating);
+      } else {
         bad++;
         total++;
+        serviceRateSum += Number(e.rating);
       }
-      
     })
-
-    resultObject.averageRate = (((perfect * 5) + (bad * 2)) / total).toFixed(2);
+    console.log(`serviceRateSum: ${serviceRateSum}`);
+    console.log(`total: ${total}`);
+    resultObject.averageRate = (serviceRateSum / total).toFixed(2);
     resultObject.tickets = tickets.length;
-    
-
     return resultObject;
-
-
   } catch (err) {
     console.log(err);
   }

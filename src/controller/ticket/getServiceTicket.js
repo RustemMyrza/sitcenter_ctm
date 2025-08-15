@@ -28,7 +28,6 @@ const getServiceTicket = async (rows) => {
         rows: serviceTickets[serviceName],
       })),
     };
-
     return serviceJson;
   } catch (err) {
     console.error(err);

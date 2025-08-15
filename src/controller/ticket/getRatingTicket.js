@@ -14,14 +14,12 @@ const getRatingTicket = async (login) => {
           TOTAL:0
         };
       }
-
-      const childIds = branch.children.map((child) => child.F_ID).join(",");
-      const sql = `SELECT rating FROM facts WHERE idbranch IN (${childIds})`;
+      const branchesId = branch.children.length < 1 ? branch.F_ID : branch.children.map((child) => child.F_ID).join(",");
+      const sql = `SELECT rating FROM facts WHERE idbranch IN (${branchesId})`;
       const response = await query(sql);
-
       response.forEach((rating) => {
         
-        if (rating.rating === "5") {
+        if (rating.rating === "3") {
           branchTicketsArray[branch.F_NAME].PERFECT++;
         } else if (rating.rating === "2" || rating.rating === "1") {
           branchTicketsArray[branch.F_NAME].BAD++;
@@ -40,7 +38,6 @@ const getRatingTicket = async (login) => {
         },
       };
     });
-
     return resultObject;
   } catch (err) {
     console.error(err);

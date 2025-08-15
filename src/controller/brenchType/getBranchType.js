@@ -12,13 +12,14 @@ const getBranchList = async () => {
 <soapenv:Header/>
 <soapenv:Body>
    <cus:NomadTerminalBranchList_Input>
-      <cus:BranchList>?</cus:BranchList>
+      <cus:BranchList>3</cus:BranchList>
    </cus:NomadTerminalBranchList_Input>
 </soapenv:Body>
 </soapenv:Envelope>`;
 
   try {
     const result = await axios.post(`http://${nomad_host}:${nomad_port}`, soapRequest);
+    console.log(`http://${nomad_host}:${nomad_port}`);
     const parsedResult = await new Promise((resolve, reject) => {
       xml2js.parseString(result.data, parseOptions, (err, parsedData) => {
         if (err) {

@@ -1,9 +1,10 @@
 const { error } = require("console");
 const query = require("../../db/connection");
+const writeToLog = require("../../logger");
 
 const getAllTickets = async ( login,branch_id) => {
   // console.log("get tickets", login);
- 
+  console.log('getTickets -> branch_id:', branch_id);
   if (login === "admin" || login === "kgd" || login === "kgd1" || login === "kgd2") {
     let sql;
     if (branch_id) {
@@ -24,7 +25,6 @@ const getAllTickets = async ( login,branch_id) => {
     else sql = `SELECT * FROM facts where state <> 'ZOMBIE' and state <> 'MISSED'`;
     // console.log(sql);
     const tickets = await query(sql);
-    // console.log(tickets)
     return tickets;
   } else {
     try {

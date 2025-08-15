@@ -2,10 +2,8 @@ const query = require("../../db/connection");
 
 const getBranchList = async (login,type,role) => {
   try {
-    // console.log("Branches login",login)
     const branchMap = {};
     const rootBranches = [];
-
     if (login === "admin"  ) {
       let sql = `SELECT * FROM branches`;
       if(type){
@@ -14,18 +12,16 @@ const getBranchList = async (login,type,role) => {
       }
       // console.log(sql);
       const branches = await query(sql);
-
       // Create a map for quick access using F_ID
       branches.forEach((branch) => {
         branch.children = [];
         branchMap[branch.F_ID] = branch;
         branch.F_NAME = branch.F_NAME.replace("RU=", "");
       });
-
       // Identify root branches and add child branches accordingly
       branches.forEach((branch) => {
         const parentId = branch.F_PARENT_ID;
-        if (parentId == "1") {
+        if (parentId === null) {
           // Root branch
           rootBranches.push(branch);
         } else if (branchMap[parentId]) {
@@ -33,7 +29,6 @@ const getBranchList = async (login,type,role) => {
           branchMap[parentId].children.push(branch);
         }
       });
-
       return rootBranches;
     } else if(login) {
       const sqlSelectIdBranch = `SELECT id_branch FROM users WHERE login = '${login}'`;

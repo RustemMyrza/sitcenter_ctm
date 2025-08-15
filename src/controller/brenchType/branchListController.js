@@ -6,6 +6,8 @@ const brType = require("./getBrType");
 
 exports.getBranchList = async (req, res) => {
   const a = await getBranchtype();
+  console.log('getBranchtype:', getBranchtype);
+  console.log('a:', a);
   res.send(a);
 };
 

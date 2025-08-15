@@ -1,11 +1,12 @@
 const { getWindows } = require("./getWindows");
 const sortWindows = require("./sortWindows");
+const writeToLog = require("../../logger");
 
 exports.getWindowsById = async (req, res) => {
   try {
     const { id } = req.params;
+    console.log('windowController id:', id);
     const windows = await getWindows(id);
-    // console.log(windows);
     const { windowsJson, newtickets, servTickets } = await sortWindows(
       id,
       windows

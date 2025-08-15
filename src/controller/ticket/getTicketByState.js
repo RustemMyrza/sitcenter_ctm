@@ -31,7 +31,6 @@ const getTicketStateTickets = async (rows) => {
         // rows: states[stateName],
       })),
     };
-
     return stateJson;
   } catch (err) {
     console.error(err);

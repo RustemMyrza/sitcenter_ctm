@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const writeToLog = require("../logger");
 
 const { secret } = require('../constants/constant');
 
@@ -8,6 +9,7 @@ const secretKey = secret;
 
 const checkTokenMiddleware = (req, res, next) => {
     const token = req.headers.bearer;
+    // writeToLog(req);
     // console.log(req.path)
     // console.log(req.headers.bearer);
     if (!token) {
